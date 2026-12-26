@@ -1,0 +1,4 @@
+import { word } from './brand.ts'
+export function briefPage(contact: boolean) {
+  return `<div class="wrap briefing"><div class="tag">${contact ? 'Contact · Abhishek Kumar' : 'Project planner'}</div><h1>${contact ? 'Tell me what you need built.' : 'What should we build?'}</h1><p>${contact ? 'A few lines are enough. Leave out passwords, access credentials and customer data.' : 'Choose a starting point, describe the work and take a written brief with you.'}</p><div id="builder"><p role="status">Preparing your local draft…</p><noscript>Enable JavaScript to edit and export a brief.</noscript></div><div class="localNote">Kept in this tab until you reload or close it. <a class="under" href="/privacy">Privacy</a> <button class="under" id="clear">Clear draft</button></div><section class="printout">${word('print')}<h2>Project brief</h2><div></div></section></div>`
+}

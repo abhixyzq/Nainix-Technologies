@@ -1,0 +1,429 @@
+.labFront {
+  padding-top: var(--gap);
+}
+.labFront h1 {
+  font-size: clamp(3.75rem, 9vw, 9rem);
+}
+.labFront > p {
+  margin-top: 22px;
+}
+.overture {
+  margin-top: 48px;
+  border-block: 1px solid var(--rule);
+  border-radius: 16px;
+  padding-inline: clamp(24px, 4.5vw, 68px);
+}
+.overture h2 {
+  font-size: clamp(2.3rem, 4.1vw, 4rem);
+  margin: 20px 0 30px;
+  max-width: 14ch;
+}
+.overture .actions {
+  gap: 12px 22px;
+}
+.overture .plain {
+  font-size: 0.94rem;
+}
+@media (max-width: 700px) {
+  .overture {
+    padding-inline: 18px;
+  }
+  .overture .actions {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+  }
+  .overture h2 {
+    font-size: clamp(1.8rem, 8vw, 2.65rem);
+    margin: 12px 0 16px;
+  }
+  .overture .btn {
+    min-height: 44px;
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+}
+.overture small,
+.scene small {
+  color: #6fe1df;
+  letter-spacing: 0.11em;
+}
+body[data-path='/labs/2057'] {
+  background: #020c11;
+  color: white;
+  --pad: clamp(20px, 6vw, 120px);
+}
+.filmbar,
+.reel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px var(--pad);
+  font-size: 0.94rem;
+  color: white;
+}
+.filmbar {
+  top: 0;
+  background: linear-gradient(#020c11c9, transparent);
+}
+.filmbar > *:is(button, a),
+.reel button,
+.turn button,
+#god button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.filmbar .word {
+  font-size: 1.46rem;
+  touch-action: manipulation;
+  user-select: none;
+}
+.filmbar .mark {
+  width: 40px;
+}
+.filmbar .word small {
+  font-size: 0.48rem;
+}
+.filmbar .exit {
+  margin-right: auto;
+}
+.mode,
+.turn button,
+#god button {
+  padding: 8px 14px;
+  border: 1px solid #99e1ea77;
+  border-radius: 7px;
+  font-size: 0.875rem;
+}
+.mode:hover,
+#god button:hover {
+  background: #26555a;
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 50%, #10414c 0, transparent 54%);
+}
+#gl,
+.still {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.still {
+  display: grid;
+  place-items: center;
+  padding-left: 39%;
+}
+.still .mark {
+  width: 40%;
+}
+.still .wire {
+  position: absolute;
+  width: 66%;
+  right: -5%;
+  top: 59%;
+}
+.film {
+  position: relative;
+  z-index: 1;
+}
+.film h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.scene {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 112px var(--pad);
+  background: linear-gradient(90deg, #031016ed, transparent 63%);
+}
+.scene > div {
+  max-width: min(35vw, 540px);
+}
+.scene h2 {
+  font-size: clamp(2.6rem, 5vw, 5.6rem);
+  margin: 20px 0;
+}
+.scene p {
+  color: #e4f1f2;
+  max-width: 37ch;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  text-shadow: 0 1px 6px #021118;
+}
+.scene .actions {
+  margin-top: 24px;
+  gap: 12px 18px;
+}
+.scene .actions p {
+  font-size: 0.94rem;
+  flex-basis: 100%;
+}
+.scene select,
+.reel select {
+  background-color: #092127;
+  color: #f5fafa;
+  border: 1px solid #89b1b5aa;
+  color-scheme: dark;
+  background-image:
+    linear-gradient(45deg, transparent 50%, white 50%),
+    linear-gradient(135deg, white 50%, transparent 50%);
+  font-size: 0.95rem;
+}
+.reel {
+  bottom: 0;
+  background: linear-gradient(transparent, #020c11cc);
+}
+.reel label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-right: auto;
+}
+.reel select {
+  width: auto;
+  margin: 0;
+}
+#god {
+  position: fixed;
+  inset: 0 auto 0 max(16px, 4vw);
+  width: min(365px, 90vw);
+  margin: auto 0;
+  padding: 24px;
+  background: #03151df5;
+  color: white;
+  border: 1px solid #7c949d;
+  border-radius: 16px;
+  max-height: 90svh;
+}
+#god::backdrop {
+  background: #00141824;
+}
+#god h2 {
+  font-size: 1.65rem;
+}
+#god .sectionbar {
+  margin-bottom: 16px;
+}
+#god .presets,
+.turn {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#god button {
+  padding: 8px 11px;
+}
+#god label {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+#god output {
+  float: right;
+  font: 0.86rem var(--mono);
+  color: #7be8e5;
+}
+#god input {
+  padding: 0;
+  height: 25px;
+  margin: 0;
+  accent-color: #5bcbcf;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+body:has(#god[open]) .scene > div {
+  visibility: hidden;
+}
+#graphicInfo {
+  position: fixed;
+  z-index: 4;
+  top: 96px;
+  right: 5%;
+  background: var(--ink);
+  color: white;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+#graphicInfo a {
+  text-decoration: underline;
+}
+.rendered:not(.fallback) :is(.still, #graphicInfo),
+.fallback #gl {
+  display: none;
+}
+.fallback .still {
+  display: grid;
+}
+.fallback :is(#pause, .mode) {
+  display: none;
+}
+.paperEnd .scene:last-child {
+  color: var(--ink);
+  background: transparent;
+}
+.paperEnd .scene:last-child p,
+.paperEnd .scene:last-child small {
+  color: var(--ink);
+  text-shadow: none;
+}
+.paperEnd :is(.filmbar, .reel) {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 800px) {
+  .filmbar,
+  .reel {
+    gap: 12px;
+    padding: 12px 4%;
+    font-size: 0.85rem;
+  }
+  .filmbar .word span,
+  .filmbar .exit svg,
+  .filmbar #audio span {
+    display: none;
+  }
+  .filmbar #audio {
+    width: 38px;
+    justify-content: center;
+  }
+  .filmbar .mode {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+  }
+  .filmbar .mark {
+    width: 34px;
+  }
+  .reel label {
+    font-size: 0;
+    gap: 0;
+    flex: 1;
+    min-width: 0;
+  }
+  .reel select {
+    font-size: 0.83rem;
+    width: 100%;
+    padding-left: 8px;
+  }
+  .scene {
+    align-items: end;
+    padding: 50svh var(--pad) 86px;
+    background: linear-gradient(0deg, #031016 4%, #031016de 30%, transparent 55%);
+  }
+  .scene > div {
+    max-width: 100%;
+  }
+  .scene h2 {
+    font-size: clamp(1.85rem, 7vw, 2.8rem);
+    margin: 9px 0;
+  }
+  .scene .actions {
+    margin-top: 14px;
+    gap: 6px 12px;
+  }
+  .scene .btn {
+    min-height: 44px;
+    font-size: 0.9rem;
+    padding: 10px 13px;
+  }
+  .scene p {
+    font-size: 1rem;
+  }
+  .scene small {
+    font-size: 0.73rem;
+  }
+  .still {
+    padding: 0 0 65%;
+  }
+  .still .wire {
+    width: 95%;
+    right: 0;
+    top: 32%;
+  }
+  #graphicInfo {
+    top: 68px;
+  }
+  #god {
+    inset: auto 4vw 2svh;
+    width: 92vw;
+    max-height: 53svh;
+    padding: 16px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .filmbar,
+  .reel {
+    padding: 6px 3%;
+    font-size: 0.82rem;
+  }
+  .filmbar .word span {
+    display: none;
+  }
+  .scene {
+    padding: 73px 4%;
+    align-items: center;
+  }
+  .scene > div {
+    max-width: 48%;
+  }
+  .scene h2 {
+    font-size: 1.8rem;
+    margin: 4px 0;
+  }
+  .scene p {
+    font-size: 0.92rem;
+  }
+  .scene .actions {
+    margin-top: 8px;
+  }
+  .scene .btn {
+    min-height: 40px;
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+  .scene small {
+    font-size: 0.7rem;
+  }
+  #god {
+    inset: 4% 2%;
+    max-height: 92svh;
+    width: 330px;
+  }
+}
+.filmbar #audio[aria-pressed='true'] {
+  color: #59dde4;
+}
+.filmbar button:focus-visible,
+.reel button:focus-visible,
+.scene :focus-visible,
+#god :focus-visible {
+  outline-color: #8dffff;
+}
+@media (max-width: 359px) {
+  .filmbar {
+    gap: 5px;
+  }
+  .filmbar .exit {
+    font-size: 0.75rem;
+  }
+  .filmbar .mode {
+    padding-inline: 7px;
+  }
+  .reel {
+    gap: 7px;
+  }
+}

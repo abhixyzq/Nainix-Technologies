@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Nainix • local QA</title>
+  <style>
+    body {
+      margin: 0;
+      font: 14px system-ui;
+      background: #cbd5da;
+      display: flex;
+      gap: 8px;
+    }
+    pre {
+      white-space: pre-wrap;
+      max-width: 700px;
+    }
+    iframe {
+      border: 0;
+      display: block;
+      transform-origin: 0 0;
+      background: white;
+    }
+    div {
+      flex: none;
+    }
+  </style>
+  <body>
+    <script type="module">
+      const params = new URLSearchParams(location.search)
+      const results = document.createElement('pre')
+      const report = (s) => (results.textContent += s + '\n')
+      const delay = (ms) => new Promise((r) => setTimeout(r, ms))
+      function frame(src, w, h, k = 1) {
+        const outer = document.createElement('div'),
+          f = document.createElement('iframe')
+        outer.style.width = w * k + 'px'
+        outer.style.height = h * k + 'px'
+        f.width = w
+        f.height = h
+        f.style.transform = 'scale(' + k + ')'
+        outer.append(f)
+        document.body.append(outer)
+        if (src) f.src = src
+        return f
+      }
+      const list = [
+        '/',
+        '/services',
+        ...[
+          'web-development',
+          'figma-to-code',
+          'ecommerce',
+          'web-apps',
+          'automation',
+          'maintenance',
+        ].map((x) => '/services/' + x),
+        '/work',
+        ...['lazypu', 'vishuddham', 'rain', 'abhikart', 'lazybill'].map((x) => '/work/' + x),
+        '/agency-partnerships',
+        '/process',
+        '/about',
+        '/estimate',
+        '/contact',
+        '/faq',
+        '/privacy',
+        '/labs',
+        '/labs/2057',
+      ]
+      const view = params.get('view')
+      if (view === 'handoff') {
+        for (const [w, step, wide] of [
+          [390, 2, 0],
+          [320, 3, 1],
+          [768, 2, 1],
+        ]) {
+          const f = frame('/', w, 690, w > 500 ? 0.72 : 1)
+          f.onload = async () => {
+            await f.contentDocument.fonts.ready
+            const q = (s) => f.contentDocument.querySelector(s)
+            q('#inspect').click()
+            q('[data-view="' + step + '"]').click()
+            q('[data-width="' + wide + '"]').click()
+            q('.study').scrollIntoView({ block: 'center', behavior: 'instant' })
+          }
+        }
+      } else if (view === 'sea') {
+        frame('/#ocean', 390, 844)
+        frame('/labs#ocean', 390, 844)
+        frame('/#ocean', 360, 800)
+      } else if (view === 'sea-wide') {
+        frame('/#ocean', 1440, 900, 0.84)
+      } else if (view === 'mobile') {
+        frame('/', 390, 844)
+        frame('/agency-partnerships#trial', 360, 800)
+        frame('/contact?mode=trial', 390, 844)
+      } else if (view === 'work') {
+        frame('/work/vishuddham', 1366, 768, 0.48)
+        frame('/services/figma-to-code', 1366, 768, 0.48)
+      } else if (view === 'lab') {
+        frame('/labs/2057#ocean', 1440, 900, 0.56)
+        frame('/labs/2057#city', 390, 844)
+      } else if (view === 'shots') {
+        const f = frame('/estimate', 1440, 900, 0.59)
+        frame('/contact', 390, 844)
+        f.onload = async () => {
+          const q = (s) => f.contentDocument.querySelector(s)
+          await delay(400)
+          q('[data-step="1"]').click()
+          q('[value=Admin]').click()
+          q('[data-step="2"]').click()
+        }
+      } else {
+        const f = frame('', 390, 844)
+        document.body.append(results)
+        const win = () => f.contentWindow,
+          q = (s) => f.contentDocument.querySelector(s),
+          click = (s) => q(s).click(),
+          wait = async (s) => {
+            for (let i = 0; i < 150; i++) {
+              if (q(s)) return
+              await delay(35)
+            }
+            throw Error(s + ' missing at ' + win().location.pathname)
+          }
+        const load = async (path) => {
+          await new Promise((r) => {
+            f.onload = r
+            f.src = path
+          })
+          await f.contentDocument.fonts.ready
+        }
+        const ok = (x, s) => {
+          if (!x) throw Error(s)
+        }
+        suite: try {
+          if (params.has('handoff')) {
+            await load('/')
+            const rect = (s) => q(s).getBoundingClientRect()
+            const settleWidth = () => {
+              for (const transition of q('.handoff-card').getAnimations()) transition.finish()
+            }
+            const validate = (name) => {
+              const controls = Array.from(
+                f.contentDocument.querySelectorAll('.study :is(a, button)'),
+              ).filter((b) => b.getClientRects().length)
+              for (const [i, el] of controls.entries()) {
+                const a = el.getBoundingClientRect()
+                ok(
+                  a.left >= 0 &&
+                    a.right <= +f.width + 1 &&
+                    a.height >= 43 &&
+                    el.scrollWidth <= el.clientWidth + 1,
+                  name + ' clipped ' + el.innerText,
+                )
+                for (const other of controls.slice(i + 1)) {
+                  const b = other.getBoundingClientRect()
+                  ok(
+                    a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
+                    name + ' overlap ' + el.innerText + ' / ' + other.innerText,
+                  )
+                }
+              }
+              ok(f.contentDocument.documentElement.scrollWidth <= +f.width + 1, name + ' page overflow')
+              if (!q('.component').hidden) {
+                ok(
+                  rect('.study-steps').bottom <= rect('.handoff-card').top &&
+                    rect('.study-width').top >= rect('.handoff-card').bottom &&
+                    rect('.inspect').top >= rect('.study-width').bottom,
+                  name + ' row collision',
+                )
+                ok(
+                  rect('.handoff-card').bottom >= rect('.component a').bottom + 7,
+                  name + ' focus clipped',
+                )
+              }
+            }
+            for (const [w, h] of [
+              [320, 740],
+              [360, 800],
+              [390, 844],
+              [701, 780],
+              [768, 1024],
+              [844, 390],
+              [1024, 768],
+              [1366, 768],
+              [1440, 900],
+              [1803, 980],
+            ]) {
+              f.width = w
+              f.height = h
+              f.style.transform = 'scale(' + Math.min(1, 390 / w) + ')'
+              for (const zoom of ['100%', '200%']) {
+                f.contentDocument.documentElement.style.fontSize = zoom
+                const name = w + 'px at ' + zoom
+                await delay(40)
+                click('#inspect')
+                validate(name + ' Design')
+                click('[data-view="2"]')
+                click('[data-width="0"]')
+                settleWidth()
+                validate(name + ' Build')
+                const phone = rect('.handoff-card').width
+                click('[data-width="1"]')
+                settleWidth()
+                ok(
+                  rect('.handoff-card').width > phone,
+                  name + ' wide ' + phone + ' to ' + rect('.handoff-card').width,
+                )
+                validate(name + ' Wide')
+                click('[data-view="3"]')
+                ok(q('.component output').textContent.includes(':1'), name + ' contrast')
+                validate(name + ' Check')
+                click('[data-width="0"]')
+                settleWidth()
+                validate(name + ' Check phone')
+                click('[data-view="0"]')
+                ok(!q('#inspect').hidden && q('.component').hidden, name + ' reset')
+                validate(name + ' Reset')
+                report('PASS ' + name)
+              }
+            }
+            report('Handoff complete')
+            break suite
+          }
+          if (params.has('tides')) {
+            for (const [width, height] of [
+              [390, 844],
+              [1440, 900],
+            ]) {
+              f.width = width
+              f.height = height
+              f.style.transform = 'scale(' + Math.min(1, 390 / width) + ')'
+              for (const path of ['/', '/labs']) {
+                await load(path + '#ocean')
+                await wait('.sea-ready')
+                const canvas = q('.moon-view canvas')
+                const sample = () =>
+                  canvas
+                    .getContext('2d')
+                    .getImageData(0, Math.floor(0.84 * canvas.height), canvas.width, 3)
+                    .data.join()
+                const a = sample()
+                const detect = async (initial, check) => {
+                  let loops = 0
+                  while (loops < 35 && sample() === initial) {
+                    await delay(80)
+                    loops++
+                  }
+                  ok(sample() !== initial, check + ' ' + path + ' ' + width)
+                }
+                await detect(a, 'auto animation')
+                click('.tide-toggle')
+                await delay(300)
+                const fixed = sample()
+                await delay(550)
+                ok(sample() === fixed, 'pause')
+                click('.tide-toggle')
+                await detect(fixed, 'resume')
+                ok(
+                  q('.moon-copy').getBoundingClientRect().bottom <
+                    q('.moon-view').getBoundingClientRect().bottom,
+                  'copy visible',
+                )
+                report('PASS ' + path + ' at ' + width + 'px • automatic, pause, resume')
+              }
+            }
+          }
+          if (params.has('extra')) {
+            await load('/estimate')
+            await wait('.fields')
+            click('[data-step="1"]')
+            click('[value="Admin"]')
+            click('[value="Support"]')
+            click('[data-step="2"]')
+            const message = 'Sample text — keep this in memory'
+            q('#manual').value = message
+            q('#manual').dispatchEvent(new Event('input'))
+            ok(!q('#delivery'), 'channels hidden')
+            ok(q('.printout div').textContent.includes(message), 'print area')
+            const w = win()
+            let download,
+              printed = false,
+              clip = ''
+            const nativeClick = w.HTMLAnchorElement.prototype.click
+            w.HTMLAnchorElement.prototype.click = function () {
+              if (this.download) download = this.href
+              else nativeClick.call(this)
+            }
+            w.print = () => (printed = true)
+            Object.defineProperty(w.navigator, 'clipboard', {
+              configurable: true,
+              value: {
+                writeText: async (v) => {
+                  clip = v
+                },
+              },
+            })
+            click('#copy')
+            click('#print')
+            click('#save')
+            await delay(50)
+            ok(
+              printed && clip === message && (await (await fetch(download)).text()).includes(message),
+              'local exports',
+            )
+            w.navigator.clipboard.writeText = async () => {
+              throw Error('clipboard disabled')
+            }
+            click('#copy')
+            await delay(50)
+            ok(q('#manual').selectionEnd === message.length, 'selection fallback')
+            report('PASS mocked clipboard, fallback, text blob and print invocation')
+            for (let i = 0; i < 5; i++) {
+              click('footer [href="/labs"]')
+              await wait('.labFront')
+              click('a[href="/labs/2057"]')
+              await wait('.rendered')
+              click('[data-jump="1"]')
+              click('#wake')
+              click('#next')
+              await delay(120)
+              click('.mode')
+              await wait('dialog[open]')
+              click('[data-preset="1"]')
+              ok(q('[data-param="1"]').value === '-1', 'reverse')
+              click('#freeze')
+              click('#restore')
+              click('#quit')
+              await delay(180)
+              ok(!q('dialog[open]') && q('#jump').value === '2', 'restored')
+              click('[href="/contact"]')
+              await wait('#manual')
+              ok(q('#manual').value === message && !q('canvas'), 'visit ' + i)
+              report('PASS Labs return ' + (i + 1) + ' · manual edit intact, canvas removed')
+            }
+            click('#clear')
+            ok(q('#manual').value !== message, 'clear')
+            await load('/labs/2057')
+            await wait('.rendered')
+            f.contentDocument.dispatchEvent(new Event('visibilitychange'))
+            q('#gl').dispatchEvent(new Event('webglcontextlost', { cancelable: true }))
+            await wait('.fallback')
+            ok(!!q('.exit') && !!q('#graphicInfo a'), 'lost navigation')
+            q('#gl').dispatchEvent(new Event('webglcontextrestored'))
+            await wait('.rendered:not(.fallback)')
+            report('PASS synthetic context loss & restore')
+            await load('/work/lazypu')
+            q('.phone input').value = 'xyz'
+            q('.phone input').dispatchEvent(new Event('input'))
+            ok(q('.phone').innerText.includes('No notices'), 'notice empty')
+            await load('/work/abhikart')
+            q('.demo input').value = '4900'
+            q('.demo input').dispatchEvent(new Event('input'))
+            ok(q('.demo').innerText.includes('No products'), 'product empty')
+            await load('/work/lazybill')
+            click('[data-act=add1]')
+            click('[data-act=receipt]')
+            ok(q('.demo').innerText.includes('₹15'), 'total')
+            await load('/services/automation')
+            click('[data-act=validate]')
+            click('[data-act=validate]')
+            ok(q('.demo').innerText.includes('Duplicate'), 'duplicate')
+            await load('/services/web-apps')
+            click('[data-act=order0]')
+            click('[data-act=choice1]')
+            ok(q('.demo').innerText.includes('101'), 'queue')
+            report('PASS app, shop, billing, duplicate and queue states')
+          }
+          if (!params.has('routes')) {
+            await load('/')
+            click('#inspect')
+            click('[data-view="3"]')
+            report(q('.component output').textContent)
+            click('[data-view="0"]')
+            click('.trial a')
+            await wait('#trial a')
+            click('#trial a')
+            await wait('#manual')
+            ok(q('[data-field="mode"]').value === 'trial', 'trial')
+            click('.fields a')
+            await wait('[data-step="1"]')
+            click('[data-step="1"]')
+            click('[value="Admin"]')
+            click('[data-step="2"]')
+            ok(q('#manual').value.includes('accounts'), 'dependency')
+            q('#manual').value = 'A custom brief'
+            q('#manual').dispatchEvent(new Event('input'))
+            click('.editor a')
+            await wait('#manual')
+            ok(q('#manual').value === 'A custom brief', 'edits')
+            click('.menuBtn')
+            win().history.back()
+            await delay(260)
+            ok(!q('#menu.open'), 'menu back')
+            click('.bar .word')
+            await wait('#inspect')
+            click('.pitch a[href="/work"]')
+            await wait('[data-filter="Apps"]')
+            click('[data-filter="Apps"]')
+            click('[href="/work/lazypu"]')
+            await wait('.case')
+            win().history.back()
+            await wait('[data-filter="Apps"][aria-current]')
+            report('PASS trial, scope, dependency, manual edits, menu back, filter back')
+            await load('/services/web-development')
+            click('[data-act="choice1"]')
+            ok(q('.wide'), 'resize')
+            click('.reset')
+            ok(!q('.wide'), 'reset')
+            await load('/work/vishuddham')
+            click('[data-act="choice1"]')
+            click('.buy')
+            ok(q('.shop').textContent.includes('Basket (1) · ₹420'), 'cart')
+            await load('/work/rain')
+            click('[data-act=run]')
+            await delay(1100)
+            click('[data-act=run]')
+            await delay(1100)
+            ok(q('.demo').textContent.includes('Ready for human'), 'retry')
+            report('PASS resize, reset, cart, retry')
+          }
+          const titles = new Set(),
+            heads = new Set()
+          for (const path of list.slice(0, params.has('commercial') ? 21 : 23)) {
+            await load(path)
+            await load(path)
+            if (path === '/contact' || path === '/estimate') await wait('.fields')
+            ok(
+              q('body').dataset.path === path && f.contentDocument.querySelectorAll('h1').length === 1,
+              'identity ' + path,
+            )
+            titles.add(f.contentDocument.title)
+            heads.add(q('h1').textContent)
+            const bad = [...f.contentDocument.querySelectorAll('a[href]')].filter(
+              (a) => !list.includes(a.pathname),
+            )
+            if (bad.length) report(path + ' bad links ' + bad.map((a) => a.pathname))
+            const widths = []
+            if (params.has('large')) f.contentDocument.documentElement.style.fontSize = '200%'
+            for (const [w, h] of [
+              [320, 740],
+              [360, 800],
+              [390, 844],
+              [768, 1024],
+              [844, 390],
+              [1366, 768],
+              [1440, 900],
+            ]) {
+              f.width = w
+              f.height = h
+              f.style.transform = 'scale(' + Math.min(1, 390 / w) + ')'
+              await delay(18)
+              const el = f.contentDocument.documentElement
+              if (el.scrollWidth > el.clientWidth + 1)
+                widths.push(w + '+' + (el.scrollWidth - el.clientWidth))
+            }
+            const resources = win().performance.getEntriesByType('resource')
+            if (
+              resources.some(
+                (r) =>
+                  !r.name.startsWith(location.origin) ||
+                  (!path.includes('2057') && r.name.includes('renderer-')),
+              )
+            )
+              report('unexpected resource ' + path)
+            if (params.has('axe')) {
+              const script = f.contentDocument.createElement('script')
+              await new Promise((r) => {
+                script.onload = r
+                script.src = '/axe.js'
+                f.contentDocument.head.append(script)
+              })
+              const a = await win().axe.run({
+                runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+              })
+              for (const v of a.violations)
+                report(
+                  path +
+                    ' ' +
+                    v.id +
+                    ' ' +
+                    v.nodes
+                      .slice(0, 3)
+                      .map((n) => n.target.join())
+                      .join(' '),
+                )
+            }
+            report(path + ' ' + (widths.length ? 'overflow ' + widths.join() : 'PASS'))
+          }
+          report(
+            'Titles ' +
+              titles.size +
+              ' · Headings ' +
+              heads.size +
+              ' · 404 ' +
+              (await fetch('/missing-route')).status,
+          )
+          report('Complete')
+        } catch (e) {
+          report(e.message + ' ' + e.stack)
+        }
+      }
+    </script>
+  </body>
+</html>
