@@ -10,7 +10,13 @@ export const owner = {
   origin: '',
   inbox: false,
   days: 30,
-  links: {} as Record<string, string>,
+  links: {
+    vishuddham: 'https://www.vishuddham.com',
+    lazypu: 'https://lazyupdate.tech',
+    rain: 'https://asspp.vercel.app',
+    dynamiccampus: 'https://dynamiccampus.in',
+    nainixmarketplace: 'https://nainix.vercel.app',
+  } as Record<string, string>,
   pricing: {} as Record<string, Rate>,
   windows: {} as Record<string, string>,
 }

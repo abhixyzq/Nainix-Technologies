@@ -1,4 +1,5 @@
 import { initProof } from './demos.ts'
+import { initFooter } from './footer-dots.ts'
 function light(color: string) {
   return color
     .match(/\d+/g)!
@@ -103,6 +104,7 @@ async function start(apply = true) {
   const signal = lifecycle.signal
   hero()
   initProof(signal)
+  initFooter(signal)
   filter()
   stages()
   const sea = $('.moon-sea')

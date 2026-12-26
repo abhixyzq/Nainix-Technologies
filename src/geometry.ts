@@ -217,7 +217,7 @@ export function architecture() {
         for (let j = 0; j < 45; j++)
           part(g, j * 0.078 - 1.7, -1.72, 0, 0.032, 0.08 + rng() * 0.36, 0.04, lit)
         break
-      case 'abhikart':
+      case 'dynamiccampus':
         for (let j = 0; j < 8; j++) {
           const a = (j * Math.PI) / 4,
             x = Math.sin(a) * 1.38,
@@ -227,7 +227,7 @@ export function architecture() {
         }
         part(g, 0, 0.85, 0, 1.35, 1.35, 1.35, pearl, ring).rotation.x = 1.1
         break
-      case 'lazybill':
+      case 'nainixmarketplace':
         for (let j = 0; j < 10; j++) {
           const strip = part(g, 0, 1.45 - j * 0.31, j % 2 ? 0.17 : 0, 1.72, 0.45, 0.035, pearl)
           strip.rotation.x = j % 2 ? 0.8 : -0.8

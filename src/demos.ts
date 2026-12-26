@@ -19,11 +19,6 @@ const notices = [
   ['19', 'Campus', 'Design club meetup'],
   ['21', 'Exams', 'Practical exam rooms'],
 ]
-const bill = [
-  ['Notebook', 80],
-  ['Pen', 15],
-  ['Folder', 50],
-] as const
 const totals = (q: number[], cost: number[]) => q.reduce((sum, n, i) => sum + n * cost[i], 0)
 export function mountDemo(box: HTMLElement, signal: AbortSignal) {
   const id = box.dataset.demo!
@@ -41,25 +36,22 @@ export function mountDemo(box: HTMLElement, signal: AbortSignal) {
     let out = ''
     switch (id) {
       case 'vishuddham':
+        out = `<a class="live-site" href="https://www.vishuddham.com/" target="_blank" rel="noopener noreferrer" aria-label="Open live website vishuddham.com"><span class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-url">vishuddham.com</span><span class="live-open">Open live ${icon()}</span></span><img src="/vishuddham-live.jpg" alt="Vishuddham live website — Purity in Every Bite" loading="lazy"></a>`
+        break
       case 'ecommerce':
         out = `<div class="packshot">${jar(sel)}</div><div class="shop"><small>Sample store</small><strong>Roasted makhana</strong>${segments(packs, sel)}<button class="buy" data-act="add">${icon('bag')} Add · ${inr(prices[sel])}</button><div aria-live="polite">Basket (${q.reduce((a, b) => a + b, 0)}) · ${inr(totals(q, prices))}</div>${q.map((n, i) => (n ? `<button class="remove" data-act="minus${i}" aria-label="Remove one ${packs[i]} pack">${n} × ${packs[i]} −</button>` : '')).join('')}</div>`
         break
       case 'lazypu':
-        out = `<div class="phone"><div class="island"></div><b>LazyPU</b><small>Campus notices</small><input type="search" aria-label="Search fictional notices" placeholder="Search notices"><div>${segments(['All', 'Exams', 'Campus'], sel)}</div><div role="status"></div></div>`
+        out = `<a class="live-chip" href="https://lazyupdate.tech/" target="_blank" rel="noopener noreferrer" aria-label="Open live website lazyupdate.tech">lazyupdate.tech ${icon()}</a><a class="phone-shot" href="https://lazyupdate.tech/" target="_blank" rel="noopener noreferrer" aria-label="Open LazyPU live website lazyupdate.tech"><img src="/lazypu-live.jpg" alt="LazyPU mobile app — Your Campus. Simplified." loading="lazy"></a>`
         break
       case 'rain':
-        out = `<div class="pipeline"><small>RAIN / Simulation</small><div class="bars" aria-hidden="true">${Array.from({ length: 64 }, (_, i) => `<i style="height:${10 + Math.abs(Math.sin(i * i * 0.044) * Math.cos(i / 16)) * 80}%;opacity:${i < stage * 16 ? 1 : 0.3}"></i>`).join('')}</div><div class="ticks"><span>Plan</span><span>Render</span><span>Review</span></div><div role="status">${['Ready to plan', 'Plan approved', 'Render interrupted', 'Rendering again…', 'Ready for human review'][stage]}</div><button class="btn" data-act="run" ${stage % 2 ? 'disabled' : ''}>${stage === 2 ? 'Retry render' : stage === 4 ? 'Replay' : 'Run simulation'}</button></div>`
+        out = `<a class="live-site" href="https://asspp.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open live website asspp.vercel.app"><span class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-url">asspp.vercel.app</span><span class="live-open">Open live ${icon()}</span></span><img src="/rain-live.jpg" alt="RAIN live website — asspp.vercel.app" loading="lazy"></a>`
         break
-      case 'abhikart':
-        out = `<div class="tile"><small>Sample catalogue</small>${['Minimum', 'Maximum'].map((n, i) => `<label>${n} <output></output><input aria-label="${n} price" type="range" min="0" max="5000" step="50" value="${i ? max : min}"></label>`).join('')}<div role="status"></div></div>`
+      case 'dynamiccampus':
+        out = `<a class="live-site" href="https://dynamiccampus.in/" target="_blank" rel="noopener noreferrer" aria-label="Open live website dynamiccampus.in"><span class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-url">dynamiccampus.in</span><span class="live-open">Open live ${icon()}</span></span><img src="/dynamiccampus-live.jpg" alt="Dynamic Campus live website — Nurturing the Future" loading="lazy"></a>`
         break
-      case 'lazybill':
-        out = `<div class="tile receipt"><small>LazyBill · ${done ? 'Sample receipt' : 'Local basket'}</small>${bill.map(([n, p], i) => `<div class="line">${n}<button aria-label="Remove ${n}" data-act="minus${i}" ${q[i] ? '' : 'disabled'}>−</button>${q[i]}<button aria-label="Add ${n}" data-act="add${i}">+</button> ${inr(q[i] * p)}</div>`).join('')}<p role="status">Total ${inr(
-          totals(
-            q,
-            bill.map((b) => b[1]),
-          ),
-        )}${done ? ' · Receipt ready' : ''}</p><button class="btn" data-act="receipt" ${q.some(Boolean) ? '' : 'disabled'}>Make receipt</button> <button class="plain" data-act="reset">Clear</button></div>`
+      case 'nainixmarketplace':
+        out = `<a class="live-site" href="https://nainix.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open live website nainix.vercel.app"><span class="live-bar"><span class="live-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-url">nainix.vercel.app</span><span class="live-open">Open live ${icon()}</span></span><img src="/nainixmarketplace-live.jpg" alt="Nainix Marketplace live website — Trade Skills. Build Trust." loading="lazy"></a>`
         break
       case 'web-development':
         out = `${segments(['Phone', 'Wide'], sel)}<div class="tile campaign ${sel ? 'wide' : ''}"><nav><button aria-pressed="${!stage}" data-act="info">Workshop</button><button aria-pressed="${!!stage}" data-act="dates">Schedule</button></nav><h3>${stage ? 'Friday · 10 am' : 'Design in motion'}</h3><form><label>Email for preview<input type="email" required placeholder="you@example.com"></label><button class="btn">Try sign-up</button></form><div role="status">Local example only</div></div>`
@@ -81,16 +73,14 @@ export function mountDemo(box: HTMLElement, signal: AbortSignal) {
           `<div class="tile fix"><small>Navigation · 240 px</small><div class="broken ${sel ? 'fixed' : ''}"><b>Studio</b><span>Portfolio</span><span>Services</span><span>Contact</span></div><p>${sel ? 'Links wrap onto a second line.' : 'The last link falls outside the frame.'}</p></div>`
         break
     }
-    box.innerHTML = out + resetButton
-    if (id === 'lazypu') {
-      const input = box.querySelector('input')!
-      input.value = term
-      input.oninput = () => {
-        term = input.value
-        filter()
-      }
-      filter()
-    }
+    box.innerHTML =
+      id === 'vishuddham' ||
+      id === 'lazypu' ||
+      id === 'rain' ||
+      id === 'dynamiccampus' ||
+      id === 'nainixmarketplace'
+        ? out
+        : out + resetButton
     if (id === 'abhikart') {
       const inputs = box.querySelectorAll('input')
       inputs.forEach(

@@ -494,13 +494,13 @@ export function software(
             3,
           )
       }
-      if (idx === 'abhikart')
+      if (idx === 'dynamiccampus')
         for (let i = 0; i < 8; i++) {
           const k = (i * PI) / 4
           block(sin(k) * 1.64, -0.52, cos(k) * 1.64, 0.35, 0.94, 0.35)
           block(sin(k) * 1.64, -0.66, cos(k) * 1.64, 0.4, 0.14, 0.4)
         }
-      if (idx === 'lazybill')
+      if (idx === 'nainixmarketplace')
         for (let i = 0; i < 11; i++) {
           const z = (i % 2) * 0.65,
             k = -1.76 + i * 0.32

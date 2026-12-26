@@ -41,14 +41,75 @@ export function shell(path: string, inner: string) {
 <aside id="menu" aria-label="Site menu"><div class="bar">${word('mobile')}<a class="close" href="#" aria-label="Close menu">${icon('close')}</a></div><nav aria-label="Mobile">${links([...mainLinks, ...subLinks], path)}</nav></aside>
 <main id="main" tabindex="-1">${inner}</main>
 ${!['/contact', '/estimate', '/labs'].includes(path) ? `<section class="wrap end"><div>${tag('Start a conversation')}<h2>Have one page ready to build?</h2></div><div>${cta}<br><a class="under" href="/estimate">I’m still defining the scope</a></div></section>` : ''}
-<footer><div class="wrap foot">${word('foot')}<div>Founder-led in India<br><strong>${owner.name}</strong>${owner.email ? '<br><a href="mailto:' + owner.email + '">' + owner.email + '</a>' : ''}${owner.phone ? '<br><a href="https://wa.me/' + owner.phone + '">WhatsApp</a>' : ''}</div><nav aria-label="Studio">${links(mainLinks, path)}</nav><nav aria-label="Information">${links(subLinks, path)}</nav></div><div class="wrap fine">© Nainix Technologies <a href="#top">Back to top ↑</a></div></footer>`
+<footer class="nx-footer">
+  <div class="wrap nx-foot-top">
+    <div class="nx-foot-lead">
+      ${word('foot')}
+      <p>Your design.<br>Our engineering. Your brand.</p>
+    </div>
+  </div>
+  <div class="wrap nx-foot-grid">
+    <div class="nx-foot-col">
+      <small>Studio</small>
+      <div class="nx-foot-badges">
+        <a class="nx-circle-link" href="/about" aria-label="About founder Abhishek Kumar">AK</a>
+        <a class="nx-circle-link" href="/labs" aria-label="Nainix Labs">NL</a>
+      </div>
+      <p class="nx-foot-note">Founder-led in India<br><strong>${owner.name}</strong>${owner.email ? '<br><a href="mailto:' + owner.email + '">' + owner.email + '</a>' : ''}${owner.phone ? '<br><a href="https://wa.me/' + owner.phone + '">WhatsApp</a>' : ''}</p>
+    </div>
+    <div class="nx-foot-col nx-foot-navcol">
+      <small>Company</small>
+      <nav aria-label="Footer navigation" class="nx-foot-links">
+        ${links([...mainLinks, ...subLinks], path)}
+      </nav>
+    </div>
+    <div class="nx-foot-col">
+      <small>Start a build</small>
+      <p class="nx-foot-note">Share one approved design, a workflow, or a short brief. We scope clearly before writing code.</p>
+      <div class="nx-foot-ctas">
+        ${link(contact, delivery ? 'Send a brief' : 'Prepare a brief', 'plain', 'right')}
+        ${link('/estimate', 'Build a scope', 'plain', 'right')}
+      </div>
+    </div>
+  </div>
+  <div class="wrap nx-foot-strip">
+    <div class="nx-foot-tabs" role="group" aria-label="Capabilities and projects">
+      <button type="button" data-ftab="services" aria-pressed="true">Services</button>
+      <button type="button" data-ftab="projects" aria-pressed="false">Projects</button>
+    </div>
+    <div class="nx-foot-marquee" data-fmarquee="services">
+      <div class="nx-marquee-track">${services.concat(services).map((s) => `<span>· ${s.name}</span>`).join('')}</div>
+    </div>
+    <div class="nx-foot-marquee" data-fmarquee="projects" hidden>
+      <div class="nx-marquee-track">${projects.concat(projects).map((p) => `<span>· ${p.name}</span>`).join('')}</div>
+    </div>
+  </div>
+  <div class="nx-foot-meta">
+    <div class="wrap nx-meta-row">
+      <span>© 2026 Nainix Technologies</span>
+      <nav aria-label="Legal and quick links">
+        <a href="/work">Work</a>
+        <a href="/services">Services</a>
+        <a href="/process">Process</a>
+        <a href="/estimate">Estimate</a>
+        <a href="/faq">FAQ</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="nx-foot-wordmark">
+    <canvas id="footer-dots" aria-label="Nainix Technologies"></canvas>
+  </div>
+</footer>`
 }
 function demo(id: string) {
   return `<div class="demo ${id}" data-demo="${id}"><noscript>Enable JavaScript to try this local example.</noscript></div>`
 }
 function story(i: number) {
   const p = projects[i]
-  return `<article class="story">${demo(p.id)}<div class="caption"><div><small>${p.status}</small><h3>${link('/work/' + p.id, p.name, 'plain')}</h3><p>${p.desc}</p></div>${link('/work/' + p.id, 'View project', 'plain', 'right')}</div></article>`
+  return `<article class="story">${demo(p.id)}<div class="caption"><div><small>${p.status}</small><h3>${link('/work/' + p.id, p.name, 'plain')}</h3><p>${p.desc}</p></div><div class="actions">${link('/work/' + p.id, 'View project', 'plain', 'right')}${owner.links[p.id] ? link(owner.links[p.id], 'Visit live site', 'plain') : ''}</div></div></article>`
 }
 const split = (title: string, items: string[][], action = '') =>
   `<section class="wrap split"><div><h2>${title}</h2>${action}</div><div>${items.map(([h, p]) => `<div class="entry"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>`
@@ -138,7 +199,7 @@ function work() {
       'Selected work',
       'Try a workflow, change a product or inspect a technical decision. Each example is labelled by what you can test here.',
     ) +
-    `<div class="wrap catalogue"><nav class="seg" aria-label="Filter projects">${['All', 'Web', 'Apps', 'Experiments'].map((n) => `<a href="/work?filter=${n}" data-filter="${n}">${n}</a>`).join('')}</nav>${projects.map((p) => `<article data-tag="${p.tag}"><div><small>${p.status}</small><h2>${p.name}</h2><p>${p.desc}</p>${link('/work/' + p.id, 'Open project', 'plain')}</div>${demo(p.id)} </article>`).join('')}</div>`
+    `<div class="wrap catalogue"><nav class="seg" aria-label="Filter projects">${['All', 'Web', 'Apps', 'Experiments'].map((n) => `<a href="/work?filter=${n}" data-filter="${n}">${n}</a>`).join('')}</nav>${projects.map((p) => `<article data-tag="${p.tag}"><div><small>${p.status}</small><h2>${p.name}</h2><p>${p.desc}</p><p class="proj-summary">${p.summary}</p><ul class="proj-highlights">${p.highlights.map((h) => `<li>${h}</li>`).join('')}</ul><div class="actions">${link('/work/' + p.id, 'Open project', 'plain')}${owner.links[p.id] ? link(owner.links[p.id], 'Visit live site', 'plain') : ''}</div></div>${demo(p.id)} </article>`).join('')}</div>`
   )
 }
 function detail(id: string, isWork: boolean) {

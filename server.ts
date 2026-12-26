@@ -11,6 +11,10 @@ const types: Record<string, string> = {
   '.json': 'application/json',
   '.xml': 'application/xml',
   '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
 }
 if (existsSync('.env')) process.loadEnvFile()
 const config = JSON.parse(readFileSync('dist/settings.json', 'utf8'))
@@ -56,7 +60,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('Content-Type', ok ? types[extname(file)] || 'text/plain' : 'text/html')
   res.statusCode = ok ? 200 : 404
   const body = readFileSync(ok ? file : 'dist/404.html')
-  if (!file.endsWith('.woff2') && req.headers['accept-encoding']?.includes('gzip')) {
+  if (!/\.(woff2|jpg|jpeg|png|webp)$/.test(file) && req.headers['accept-encoding']?.includes('gzip')) {
     res.setHeader('Content-Encoding', 'gzip')
     res.end(gzipSync(body))
   } else res.end(body)
