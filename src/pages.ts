@@ -329,8 +329,19 @@ function processPage() {
   )
 }
 function about() {
+  const geo = `<svg class="founder-geo" viewBox="0 0 1440 640" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="235" cy="48" r="40" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="720" y1="158" x2="965" y2="-8" stroke="currentColor" stroke-width="1.2"/>
+    <rect x="1085" y="102" width="76" height="76" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="468" cy="272" r="17" stroke="currentColor" stroke-width="1.15" opacity="0.8"/>
+    <circle cx="772" cy="402" r="18" stroke="currentColor" stroke-width="1.15" opacity="0.85"/>
+    <circle cx="835" cy="542" r="42" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+    <circle cx="215" cy="610" r="18" stroke="currentColor" stroke-width="1.15" opacity="0.7"/>
+    <circle cx="565" cy="116" r="6" stroke="var(--geo-accent)" stroke-width="1.3"/>
+    <circle cx="912" cy="296" r="8" stroke="var(--geo-accent)" stroke-width="1.2"/>
+  </svg>`
   return (
-    `<section class="wrap founder"><div>${tag('Founder · Remote-first in India')}<h1>${owner.name}</h1><p class="lead">I started Nainix Technologies to build practical software with designers and agencies.</p><p>${owner.education} I’m especially interested in web products and automating repetitive work.</p>${link('/contact', 'Start a conversation')}</div><div class="ripple">${logo('about')}</div></section>` +
+    `<section class="founder-band">${geo}<div class="wrap founder"><div>${tag('Founder · Remote-first in India')}<h1>${owner.name}</h1><p class="lead">I started Nainix Technologies to build practical software with designers and agencies.</p><p>${owner.education} I’m especially interested in web products and automating repetitive work.</p>${link('/contact', 'Start a conversation')}</div><figure class="founder-portrait"><img src="/abhishek-kumar.png" alt="${owner.name}, founder of Nainix Technologies" width="1122" height="1402"></figure></div></section>` +
     split(
       'Gandak Teal',
       [
